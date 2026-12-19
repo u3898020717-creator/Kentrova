@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Kentrova | Creative Tools, AI & Games</title>
+
+    <meta name="description"
+          content="Explore creative tools, AI applications, games and utilities in one place.">
+
+    <meta property="og:title" content="Kentrova">
+    <meta property="og:description"
+          content="Create. Play. Explore. Discover applications for web, PC and mobile.">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="#home">
+            <span class="brand-logo">K</span>
+            <span>Kentrova</span>
+        </a>
+
+        <div class="language-picker">
+            <label for="language" data-i18n="language">Language</label>
+            <select id="language">
+                <option value="en">English</option>
+                <option value="el">Ελληνικά</option>
+            </select>
+        </div>
+    </header>
+
+    <main id="home" class="container">
+        <section class="hero">
+            <span class="eyebrow" data-i18n="eyebrow">
+                APPLICATION PLATFORM
+            </span>
+
+            <h1 data-i18n="welcome">Welcome to Kentrova</h1>
+
+            <p data-i18n="intro">
+                Discover creative tools, AI applications, games
+                and useful utilities for your everyday projects.
+            </p>
+        </section>
+
+        <nav class="categories" aria-label="Categories">
+            <button type="button" class="category" data-category="studio">
+                <span class="category-icon studio-icon">✦</span>
+                <span>Kentrova Studio</span>
+            </button>
+
+            <button type="button" class="category" data-category="ai">
+                <span class="category-icon ai-icon">AI</span>
+                <span>Kentrova AI</span>
+            </button>
+
+            <button type="button" class="category" data-category="arcade">
+                <span class="category-icon arcade-icon">▶</span>
+                <span>Kentrova Arcade</span>
+            </button>
+
+            <button type="button" class="category" data-category="tools">
+                <span class="category-icon tools-icon">▦</span>
+                <span>Kentrova Tools</span>
+            </button>
+        </nav>
+
+        <section class="catalog" aria-live="polite">
+            <h2 id="category-title">Kentrova Tools</h2>
+            <div id="category-content" class="catalog-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Kentrova</span>
+        <span data-i18n="tagline">Create. Play. Explore.</span>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                language: "Language",
+                eyebrow: "APPLICATION PLATFORM",
+                welcome: "Welcome to Kentrova",
+                intro: "Discover creative tools, AI applications, games and useful utilities for your everyday projects.",
+                tagline: "Create. Play. Explore.",
+                comingSoon: "Coming soon",
+                empty: "This category is being prepared.",
+                more: "More",
+                preview: "Preview",
+                windows: "Windows",
+                wordBlocker: "A Windows utility for managing a list of words to block."
+            },
+
+            el: {
+                language: "Γλώσσα",
+                eyebrow: "ΠΛΑΤΦΟΡΜΑ ΕΦΑΡΜΟΓΩΝ",
+                welcome: "Καλωσήρθατε στην Kentrova",
+                intro: "Ανακαλύψτε δημιουργικά εργαλεία, εφαρμογές AI, παιχνίδια και χρήσιμα βοηθήματα για τα έργα σας.",
+                tagline: "Δημιούργησε. Παίξε. Ανακάλυψε.",
+                comingSoon: "Σύντομα",
+                empty: "Αυτή η κατηγορία ετοιμάζεται.",
+                more: "Περισσότερα",
+                preview: "Προεπισκόπηση",
+                windows: "Windows",
+                wordBlocker: "Εργαλείο Windows για τη διαχείριση λίστας λέξεων προς αποκλεισμό."
+            }
+        };
+
+        // Add new application cards to the appropriate category.
+        const applications = {
+            studio: [],
+            ai: [],
+            arcade: [],
+
+            tools: [
+                {
+                    name: "WordBlocker",
+                    platform: "windows",
+                    description: "wordBlocker",
+                    images: [
+                        "images/wordblocker-1.png",
+                        "images/wordblocker-2.png",
+                        "images/wordblocker-3.png"
+                    ]
+                }
+            ]
+        };
+
+        const categoryNames = {
+            studio: "Kentrova Studio",
+            ai: "Kentrova AI",
+            arcade: "Kentrova Arcade",
+            tools: "Kentrova Tools"
+        };
+
+        const languageSelect = document.getElementById("language");
+        const categoryTitle = document.getElementById("category-title");
+        const categoryContent = document.getElementById("category-content");
+        const categoryButtons = document.querySelectorAll("[data-category]");
+
+        let language = "en";
+        let activeCategory = "tools";
+
+        function createScreenshot(src, number, appName) {
+            const t = translations[language];
+
+            const figure = document.createElement("figure");
+            figure.className = "shot";
+            figure.dataset.label = `${t.preview} ${number}`;
+
+            const image = document.createElement("img");
+            image.alt = `${appName} — ${t.preview} ${number}`;
+            image.loading = "lazy";
+
+            image.addEventListener("error", () => {
+                image.remove();
+                figure.classList.add("missing");
+            }, { once: true });
+
+            image.src = src;
+            figure.append(image);
+
+            return figure;
+        }
+
+        function createAppCard(app) {
+            const t = translations[language];
+            const card = document.createElement("article");
+            card.className = "app-card";
+
+            const heading = document.createElement("div");
+            heading.className = "card-heading";
+
+            const title = document.createElement("h3");
+            title.textContent = app.name;
+
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = t[app.platform] || app.platform;
+
+            heading.append(title, badge);
+            card.append(heading);
+
+            const gallery = document.createElement("div");
+            gallery.className = "gallery";
+
+            app.images.slice(0, 2).forEach((src, index) => {
+                gallery.append(
+                    createScreenshot(src, index + 1, app.name)
+                );
+            });
+
+            card.append(gallery);
+
+            if (app.images.length > 2) {
+                const details = document.createElement("details");
+                details.className = "more-images";
+
+                const summary = document.createElement("summary");
+                summary.textContent = t.more;
+
+                const extraGallery = document.createElement("div");
+                extraGallery.className = "gallery";
+
+                app.images.slice(2).forEach((src, index) => {
+                    extraGallery.append(
+                        createScreenshot(src, index + 3, app.name)
+                    );
+                });
+
+                details.append(summary, extraGallery);
+                card.append(details);
+            }
+
+            const description = document.createElement("p");
+            description.className = "app-description";
+            description.textContent = t[app.description] || "";
+            card.append(description);
+
+            return card;
+        }
+
+        function renderCategory() {
+            const t = translations[language];
+            const apps = applications[activeCategory];
+
+            categoryTitle.textContent = categoryNames[activeCategory];
+            categoryContent.replaceChildren();
+
+            categoryButtons.forEach(button => {
+                button.setAttribute(
+                    "aria-pressed",
+                    String(button.dataset.category === activeCategory)
+                );
+            });
+
+            if (apps.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+
+                const title = document.createElement("h3");
+                title.textContent = t.comingSoon;
+
+                const text = document.createElement("p");
+                text.textContent = t.empty;
+
+                empty.append(title, text);
+                categoryContent.append(empty);
+                return;
+            }
+
+            apps.forEach(app => {
+                categoryContent.append(createAppCard(app));
+            });
+        }
+
+        function changeLanguage(value) {
+            language = translations[value] ? value : "en";
+            document.documentElement.lang = language;
+            languageSelect.value = language;
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                const key = element.dataset.i18n;
+                element.textContent = translations[language][key];
+            });
+
+            renderCategory();
+        }
+
+        categoryButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                activeCategory = button.dataset.category;
+                renderCategory();
+            });
+        });
+
+        languageSelect.addEventListener("change", event => {
+            changeLanguage(event.target.value);
+        });
+
+        changeLanguage("en");
+    </script>
+</body>
+</html>
