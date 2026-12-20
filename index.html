@@ -1,288 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101210">
-  <meta name="description" content="Explore Kentrova, a platform for creative applications, AI tools, games and everyday utilities.">
-  <meta property="og:title" content="Kentrova — Create. Play. Explore.">
-  <meta property="og:description" content="Discover creative apps, AI tools, games and utilities at Kentrova.">
-  <meta property="og:type" content="website">
-  <title>Kentrova — Create. Play. Explore.</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Kentrova | Creative Tools, AI & Games</title>
+
+    <meta name="description"
+          content="Explore creative tools, AI applications, games and utilities in one place.">
+
+    <meta property="og:title" content="Kentrova">
+    <meta property="og:description"
+          content="Create. Play. Explore. Discover applications for web, PC and mobile.">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="mark" viewBox="0 0 40 40">
-      <rect width="40" height="40" rx="11" fill="currentColor"/>
-      <path d="M9 8h7v10L26 8h8L21 20l13 12h-9l-9-9v9H9Z" fill="#141712"/>
-    </symbol>
-    <symbol id="studio" viewBox="0 0 24 24"><path d="m14 4 6 6-9 9-7 1 1-7 9-9Z"/><path d="m11 7 6 6M5 13l6 6"/></symbol>
-    <symbol id="ai" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></symbol>
-    <symbol id="arcade" viewBox="0 0 24 24"><path d="M8 7h8c3 0 4 2 5 5l1 5c.4 2-1.6 3.2-3 2l-3-3H8l-3 3c-1.4 1.2-3.4 0-3-2l1-5c1-3 2-5 5-5Z"/><path d="M8 9v5m-2.5-2.5h5"/><circle cx="16" cy="10" r=".8"/><circle cx="18" cy="13" r=".8"/></symbol>
-    <symbol id="tools" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
-    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></symbol>
-  </svg>
 
-  <a class="skip-link" href="#collections" data-i18n="skip">Skip to collections</a>
-  <header class="header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Kentrova home">
-        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><span>Kentrova</span>
-      </a>
-      <nav class="navigation" aria-label="Main navigation">
-        <a href="#collections" data-i18n="collections">Collections</a>
-        <a href="#catalog" data-i18n="applications">Applications</a>
-      </nav>
-      <label class="language-picker">
-        <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
-        <span class="sr-only" data-i18n="language">Language</span>
-        <select id="language"><option value="en" lang="en">English</option><option value="el" lang="el">Ελληνικά</option></select>
-        <svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg>
-      </label>
-    </div>
-  </header>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#home">
+            <span class="brand-logo">K</span>
+            <span>Kentrova</span>
+        </a>
 
-  <main class="container">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span><b data-i18n="platform">Creative platform</b></p>
-        <h1 id="hero-title"><span data-i18n="welcome">Welcome to</span><strong>Kentrova</strong></h1>
-        <p class="hero-description" data-i18n="intro">Discover creative apps, intelligent tools and games in one thoughtfully curated space.</p>
-        <a class="primary" href="#collections"><span data-i18n="explore">Explore collections</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-grid"></div>
-        <img src="kentrova-hero.webp" width="1400" height="1000" alt="">
-      </div>
-    </section>
+        <div class="language-picker">
+            <label for="language" data-i18n="language">Language</label>
+            <select id="language">
+                <option value="en">English</option>
+                <option value="el">Ελληνικά</option>
+            </select>
+        </div>
+    </header>
 
-    <section class="collections-section" id="collections" aria-labelledby="collections-title">
-      <div class="section-heading">
-        <div><p class="kicker" data-i18n="browse">Browse Kentrova</p><h2 id="collections-title" data-i18n="collections">Collections</h2></div>
-        <p class="section-description" data-i18n="choose">Choose a collection to explore.</p>
-      </div>
-      <div class="collection-grid" id="collection-grid"></div>
-    </section>
+    <main id="home" class="container">
+        <section class="hero">
+            <span class="eyebrow" data-i18n="eyebrow">
+                APPLICATION PLATFORM
+            </span>
 
-    <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
-      <div class="section-heading catalog-heading">
-        <div><p class="kicker" data-i18n="applications">Applications</p><h2 id="catalog-title" tabindex="-1">Kentrova Tools</h2></div>
-        <span class="count" id="app-count"></span>
-      </div>
-      <div id="app-grid" class="app-grid"></div>
-      <p class="sr-only" id="catalog-status" aria-live="polite"></p>
-      <noscript><p>Enable JavaScript to browse the collections.</p></noscript>
-    </section>
-  </main>
+            <h1 data-i18n="welcome">Welcome to Kentrova</h1>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a class="brand footer-brand" href="#top"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><span>Kentrova</span></a>
-      <p data-i18n="tagline">Create. Play. Explore.</p>
-      <a class="back-top" href="#top" data-i18n="back">Back to top ↑</a>
-    </div>
-  </footer>
+            <p data-i18n="intro">
+                Discover creative tools, AI applications, games
+                and useful utilities for your everyday projects.
+            </p>
+        </section>
 
-  <dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
-    <div class="gallery-inner">
-      <div class="gallery-header">
-        <div><h2 id="gallery-title">WordBlocker</h2><p id="gallery-counter" aria-live="polite"></p></div>
-        <button id="close-gallery" class="icon-button" type="button" aria-label="Close gallery"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
-      </div>
-      <div class="gallery-visual" id="gallery-visual"></div>
-      <div class="gallery-controls">
-        <button id="previous" type="button" data-i18n="previous">Previous</button>
-        <a id="original" target="_blank" rel="noopener" data-i18n="original">View original</a>
-        <button id="next" type="button" data-i18n="next">Next</button>
-      </div>
-    </div>
-  </dialog>
+        <nav class="categories" aria-label="Categories">
+            <button type="button" class="category" data-category="studio">
+                <span class="category-icon studio-icon">✦</span>
+                <span>Kentrova Studio</span>
+            </button>
 
-  <script>
-    const words = {
-      en: {
-        skip: "Skip to collections", language: "Language", platform: "Creative platform",
-        welcome: "Welcome to", intro: "Discover creative apps, intelligent tools and games in one thoughtfully curated space.",
-        explore: "Explore collections", collections: "Collections", browse: "Browse Kentrova",
-        choose: "Choose a collection to explore.", applications: "Applications",
-        studio: "Creative editing", ai: "Intelligent applications", arcade: "Games and entertainment", tools: "Everyday utilities",
-        soon: "Coming soon", soonText: "This collection is being prepared. New applications will appear here when they are ready.",
-        one: "1 application", many: "applications", more: "More photos", image: "Image", of: "of",
-        previous: "Previous", next: "Next", close: "Close gallery", original: "View original",
-        tagline: "Create. Play. Explore.", back: "Back to top ↑",
-        downloadWindows: "Download for Windows",
-        appDescription: "A Windows desktop application with a customizable word list and an activation control.",
-        window: "Application window", active: "Active state", fullscreen: "Full screen", list: "Word list", dialog: "Activation dialog", empty: "Empty list"
-      },
-      el: {
-        skip: "Μετάβαση στις συλλογές", language: "Γλώσσα", platform: "Δημιουργική πλατφόρμα",
-        welcome: "Καλώς ήρθατε στην", intro: "Ανακαλύψτε δημιουργικές εφαρμογές, έξυπνα εργαλεία και παιχνίδια σε έναν χώρο.",
-        explore: "Εξερεύνηση συλλογών", collections: "Συλλογές", browse: "Ανακαλύψτε την Kentrova",
-        choose: "Επιλέξτε μια συλλογή για να τη δείτε.", applications: "Εφαρμογές",
-        studio: "Δημιουργική επεξεργασία", ai: "Έξυπνες εφαρμογές", arcade: "Παιχνίδια και ψυχαγωγία", tools: "Καθημερινά εργαλεία",
-        soon: "Σύντομα κοντά σας", soonText: "Η συλλογή ετοιμάζεται. Εδώ θα εμφανιστούν νέες εφαρμογές όταν είναι έτοιμες.",
-        one: "1 εφαρμογή", many: "εφαρμογές", more: "Περισσότερες φωτογραφίες", image: "Εικόνα", of: "από",
-        previous: "Προηγούμενη", next: "Επόμενη", close: "Κλείσιμο συλλογής", original: "Πρωτότυπη εικόνα",
-        tagline: "Δημιούργησε. Παίξε. Εξερεύνησε.", back: "Επιστροφή στην κορυφή ↑",
-        downloadWindows: "Λήψη για Windows",
-        appDescription: "Μια εφαρμογή Windows με προσαρμόσιμη λίστα λέξεων και επιλογή ενεργοποίησης.",
-        window: "Παράθυρο εφαρμογής", active: "Ενεργή κατάσταση", fullscreen: "Πλήρης οθόνη", list: "Λίστα λέξεων", dialog: "Παράθυρο ενεργοποίησης", empty: "Κενή λίστα"
-      }
-    };
+            <button type="button" class="category" data-category="ai">
+                <span class="category-icon ai-icon">AI</span>
+                <span>Kentrova AI</span>
+            </button>
 
-    const categories = [
-      { id: "studio", name: "Kentrova Studio" },
-      { id: "ai", name: "Kentrova AI" },
-      { id: "arcade", name: "Kentrova Arcade" },
-      { id: "tools", name: "Kentrova Tools" }
-    ];
-    const shot = (stamp, label, crop) => ({
-      file: `Στιγμιότυπο οθόνης 2026-12-18 ${stamp}.png`, label, crop
-    });
-    const apps = {
-      studio: [], ai: [], arcade: [],
-      tools: [{ name: "WordBlocker", platform: "Windows", description: "appDescription", download: "https://github.com/u3898020717-creator/Kentrova/releases/download/v1.1/WordBlocker.exe", images: [
-        shot("214448", "window", [104, 69, 344, 597, 563, 758]),
-        shot("214659", "active", [14, 39, 297, 592, 771, 677]),
-        shot("214554", "fullscreen", [0, 0, 1919, 590, 1919, 1063]),
-        shot("214601", "list", [0, 0, 1919, 590, 1919, 1078]),
-        shot("214608", "dialog", [650, 360, 620, 380, 1919, 1079]),
-        shot("214525", "empty", [0, 0, 1919, 590, 1919, 1079])
-      ] }]
-    };
+            <button type="button" class="category" data-category="arcade">
+                <span class="category-icon arcade-icon">▶</span>
+                <span>Kentrova Arcade</span>
+            </button>
 
-    const $ = id => document.getElementById(id);
-    const dialog = $("gallery");
-    let locale = "en", category = "tools", gallery = null, trigger = null;
-    try { const saved = localStorage.getItem("kentrova-language"); if (saved === "en" || saved === "el") locale = saved; } catch (_) {}
-    const t = key => words[locale][key] || key;
-    const node = (tag, cls, text) => {
-      const el = document.createElement(tag);
-      if (cls) el.className = cls;
-      if (text !== undefined) el.textContent = text;
-      return el;
-    };
-    function icon(id) {
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("class", "icon"); svg.setAttribute("aria-hidden", "true");
-      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-      use.setAttribute("href", `#${id}`); svg.append(use); return svg;
-    }
-    function imageCrop(item, label = false) {
-      const [x, y, w, h, iw] = item.crop;
-      const frame = node("span", "crop-frame");
-      frame.style.setProperty("--ratio", w / h);
-      const img = node("img");
-      img.src = encodeURI(item.file); img.alt = label ? t(item.label) : "";
-      img.style.width = `${iw / w * 100}%`;
-      img.style.left = `${-x / w * 100}%`; img.style.top = `${-y / h * 100}%`;
-      frame.append(img); return frame;
-    }
-    function renderCategories() {
-      const grid = $("collection-grid"); grid.replaceChildren();
-      categories.forEach(({id, name}, index) => {
-        const button = node("button", "collection-card"); button.type = "button";
-        button.dataset.category = id; button.setAttribute("aria-pressed", String(id === category));
-        const top = node("span", "card-top");
-        const badge = node("span", "category-icon"); badge.append(icon(id));
-        const corner = node("span", "card-corner", String(index + 1).padStart(2, "0")); corner.append(icon("diagonal"));
-        top.append(badge, corner);
-        button.append(top, node("span", "category-name", name), node("span", "category-description", t(id)));
-        button.addEventListener("click", () => {
-          const hash = `#collection-${id}`;
-          if (location.hash === hash) selectCategory(id, true); else location.hash = hash;
+            <button type="button" class="category" data-category="tools">
+                <span class="category-icon tools-icon">▦</span>
+                <span>Kentrova Tools</span>
+            </button>
+        </nav>
+
+        <section class="catalog" aria-live="polite">
+            <h2 id="category-title">Kentrova Tools</h2>
+            <div id="category-content" class="catalog-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Kentrova</span>
+        <span data-i18n="tagline">Create. Play. Explore.</span>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                language: "Language",
+                eyebrow: "APPLICATION PLATFORM",
+                welcome: "Welcome to Kentrova",
+                intro: "Discover creative tools, AI applications, games and useful utilities for your everyday projects.",
+                tagline: "Create. Play. Explore.",
+                comingSoon: "Coming soon",
+                empty: "This category is being prepared.",
+                more: "More",
+                preview: "Preview",
+                windows: "Windows",
+                wordBlocker: "A Windows utility for managing a list of words to block."
+            },
+
+            el: {
+                language: "Γλώσσα",
+                eyebrow: "ΠΛΑΤΦΟΡΜΑ ΕΦΑΡΜΟΓΩΝ",
+                welcome: "Καλωσήρθατε στην Kentrova",
+                intro: "Ανακαλύψτε δημιουργικά εργαλεία, εφαρμογές AI, παιχνίδια και χρήσιμα βοηθήματα για τα έργα σας.",
+                tagline: "Δημιούργησε. Παίξε. Ανακάλυψε.",
+                comingSoon: "Σύντομα",
+                empty: "Αυτή η κατηγορία ετοιμάζεται.",
+                more: "Περισσότερα",
+                preview: "Προεπισκόπηση",
+                windows: "Windows",
+                wordBlocker: "Εργαλείο Windows για τη διαχείριση λίστας λέξεων προς αποκλεισμό."
+            }
+        };
+
+        // Add new application cards to the appropriate category.
+        const applications = {
+            studio: [],
+            ai: [],
+            arcade: [],
+
+            tools: [
+                {
+                    name: "WordBlocker",
+                    platform: "windows",
+                    description: "wordBlocker",
+                    images: [
+                        "images/wordblocker-window.png",
+                        "images/wordblocker-fullscreen.png",
+                        "images/wordblocker-password.png",
+                        "images/wordblocker-tray.png"
+                    ]
+                }
+            ]
+        };
+
+        const categoryNames = {
+            studio: "Kentrova Studio",
+            ai: "Kentrova AI",
+            arcade: "Kentrova Arcade",
+            tools: "Kentrova Tools"
+        };
+
+        const languageSelect = document.getElementById("language");
+        const categoryTitle = document.getElementById("category-title");
+        const categoryContent = document.getElementById("category-content");
+        const categoryButtons = document.querySelectorAll("[data-category]");
+
+        let language = "en";
+        let activeCategory = "tools";
+
+        function createScreenshot(src, number, appName) {
+            const t = translations[language];
+
+            const figure = document.createElement("figure");
+            figure.className = "shot";
+            figure.dataset.label = `${t.preview} ${number}`;
+
+            const image = document.createElement("img");
+            image.alt = `${appName} — ${t.preview} ${number}`;
+            image.loading = "lazy";
+
+            image.addEventListener("error", () => {
+                image.remove();
+                figure.classList.add("missing");
+            }, { once: true });
+
+            image.src = src;
+            figure.append(image);
+
+            return figure;
+        }
+
+        function createAppCard(app) {
+            const t = translations[language];
+            const card = document.createElement("article");
+            card.className = "app-card";
+
+            const heading = document.createElement("div");
+            heading.className = "card-heading";
+
+            const title = document.createElement("h3");
+            title.textContent = app.name;
+
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = t[app.platform] || app.platform;
+
+            heading.append(title, badge);
+            card.append(heading);
+
+            const gallery = document.createElement("div");
+            gallery.className = "gallery";
+
+            app.images.slice(0, 2).forEach((src, index) => {
+                gallery.append(
+                    createScreenshot(src, index + 1, app.name)
+                );
+            });
+
+            card.append(gallery);
+
+            if (app.images.length > 2) {
+                const details = document.createElement("details");
+                details.className = "more-images";
+
+                const summary = document.createElement("summary");
+                summary.textContent = t.more;
+
+                const extraGallery = document.createElement("div");
+                extraGallery.className = "gallery";
+
+                app.images.slice(2).forEach((src, index) => {
+                    extraGallery.append(
+                        createScreenshot(src, index + 3, app.name)
+                    );
+                });
+
+                details.append(summary, extraGallery);
+                card.append(details);
+            }
+
+            const description = document.createElement("p");
+            description.className = "app-description";
+            description.textContent = t[app.description] || "";
+            card.append(description);
+
+            return card;
+        }
+
+        function renderCategory() {
+            const t = translations[language];
+            const apps = applications[activeCategory];
+
+            categoryTitle.textContent = categoryNames[activeCategory];
+            categoryContent.replaceChildren();
+
+            categoryButtons.forEach(button => {
+                button.setAttribute(
+                    "aria-pressed",
+                    String(button.dataset.category === activeCategory)
+                );
+            });
+
+            if (apps.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+
+                const title = document.createElement("h3");
+                title.textContent = t.comingSoon;
+
+                const text = document.createElement("p");
+                text.textContent = t.empty;
+
+                empty.append(title, text);
+                categoryContent.append(empty);
+                return;
+            }
+
+            apps.forEach(app => {
+                categoryContent.append(createAppCard(app));
+            });
+        }
+
+        function changeLanguage(value) {
+            language = translations[value] ? value : "en";
+            document.documentElement.lang = language;
+            languageSelect.value = language;
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                const key = element.dataset.i18n;
+                element.textContent = translations[language][key];
+            });
+
+            renderCategory();
+        }
+
+        categoryButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                activeCategory = button.dataset.category;
+                renderCategory();
+            });
         });
-        grid.append(button);
-      });
-    }
-    function renderCatalog() {
-      const current = categories.find(c => c.id === category);
-      $("catalog-title").textContent = current.name;
-      document.querySelectorAll(".collection-card").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === category)));
-      const grid = $("app-grid"); grid.replaceChildren();
-      const count = apps[category].length;
-      $("app-count").textContent = count === 0 ? t("soon") : count === 1 ? t("one") : `${count} ${t("many")}`;
-      $("catalog-status").textContent = `${current.name} · ${$("app-count").textContent}`;
-      if (!count) {
-        const empty = node("div", "empty-state"); const badge = node("span", "category-icon"); badge.append(icon(category));
-        empty.append(badge, node("h3", "", t("soon")), node("p", "", t("soonText"))); grid.append(empty); return;
-      }
-      apps[category].forEach(app => {
-        const card = node("article", "app-card"); const head = node("div", "app-header");
-        const platform = node("span", "platform", app.platform); platform.prepend(icon("monitor"));
-        head.append(node("h3", "", app.name), platform); card.append(head);
-        if (app.images.length) {
-          const shots = node("div", "shots");
-          app.images.slice(0, 2).forEach((item, index) => {
-            const button = node("button", "shot"); button.type = "button";
-            button.setAttribute("aria-label", `${t("image")} · ${t(item.label)}`);
-            const stage = node("span", "shot-stage"); stage.append(imageCrop(item));
-            const caption = node("span", "shot-caption", t(item.label)); caption.append(icon("expand"));
-            button.append(stage, caption); button.addEventListener("click", () => openGallery(app, index, button)); shots.append(button);
-          });
-          card.append(shots);
-        }
-        if (app.images.length > 2) {
-          const more = node("button", "more", `${t("more")} (+${app.images.length - 2})`); more.type = "button";
-          more.addEventListener("click", () => openGallery(app, 2, more)); card.append(more);
-        }
-        card.append(node("p", "app-description", t(app.description)));
-        if (app.download) {
-          const link = node("a", "primary download-link");
-          link.href = app.download; link.download = "";
-          link.append(node("span", "", t("downloadWindows")), icon("down"));
-          card.append(link);
-        }
-        grid.append(card);
-      });
-    }
-    function selectCategory(id, scroll) {
-      category = id; renderCatalog();
-      if (scroll) {
-        $("catalog-title").focus({preventScroll: true});
-        $("catalog").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
-      }
-    }
-    function fromHash() {
-      const match = location.hash.match(/^#collection-(studio|ai|arcade|tools)$/); return match ? match[1] : null;
-    }
-    window.addEventListener("hashchange", () => { const id = fromHash(); if (id) selectCategory(id, true); else if (!location.hash) selectCategory("tools", false); });
-    function updateGallery() {
-      if (!gallery) return;
-      const item = gallery.app.images[gallery.index];
-      $("gallery-title").textContent = gallery.app.name;
-      $("gallery-counter").textContent = `${t(item.label)} · ${t("image")} ${gallery.index + 1} ${t("of")} ${gallery.app.images.length}`;
-      $("gallery-visual").replaceChildren(imageCrop(item, true)); $("original").href = encodeURI(item.file);
-      $("previous").disabled = gallery.index === 0; $("next").disabled = gallery.index === gallery.app.images.length - 1;
-    }
-    function openGallery(app, index, button) {
-      gallery = {app, index}; trigger = button; updateGallery(); dialog.showModal(); document.body.classList.add("dialog-open");
-    }
-    function move(step) {
-      if (!gallery) return; const next = gallery.index + step;
-      if (next >= 0 && next < gallery.app.images.length) { gallery.index = next; updateGallery(); }
-    }
-    $("close-gallery").addEventListener("click", () => dialog.close());
-    $("previous").addEventListener("click", () => move(-1)); $("next").addEventListener("click", () => move(1));
-    dialog.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); move(e.key === "ArrowLeft" ? -1 : 1); } });
-    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", () => { document.body.classList.remove("dialog-open"); gallery = null; if (trigger && trigger.isConnected) trigger.focus(); trigger = null; });
-    function translate() {
-      document.documentElement.lang = locale; $("language").value = locale;
-      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-      $("close-gallery").setAttribute("aria-label", t("close")); renderCategories(); renderCatalog(); if (gallery) updateGallery();
-    }
-    $("language").addEventListener("change", e => { locale = e.target.value === "el" ? "el" : "en"; try { localStorage.setItem("kentrova-language", locale); } catch (_) {} translate(); });
-    category = fromHash() || "tools"; translate();
-    if (fromHash()) requestAnimationFrame(() => $("catalog").scrollIntoView());
-  </script>
+
+        languageSelect.addEventListener("change", event => {
+            changeLanguage(event.target.value);
+        });
+
+        changeLanguage("en");
+    </script>
 </body>
 </html>
