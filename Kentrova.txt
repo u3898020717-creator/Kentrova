@@ -123,9 +123,10 @@
                     platform: "windows",
                     description: "wordBlocker",
                     images: [
-                        "images/wordblocker-1.png",
-                        "images/wordblocker-2.png",
-                        "images/wordblocker-3.png"
+                        "images/wordblocker-window.png",
+                        "images/wordblocker-fullscreen.png",
+                        "images/wordblocker-password.png",
+                        "images/wordblocker-tray.png"
                     ]
                 }
             ]
