@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0d10">
 
-    <title>Kentrova | Creative Tools, AI & Games</title>
+    <title>Kentrova — Create. Play. Explore.</title>
 
     <meta name="description"
           content="Explore creative tools, AI applications, games and utilities in one place.">
@@ -14,277 +15,410 @@
           content="Create. Play. Explore. Discover applications for web, PC and mobile.">
     <meta property="og:type" content="website">
 
-    <link rel="stylesheet" href="styles.css">
+    <style>
+:root {
+  color-scheme: dark;
+  --page: #0b0d10; --surface: #14191d; --line: #2d363a;
+  --text: #f3f5f2; --muted: #a4adad; --accent: #d7f58a; --width: 1200px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; min-width: 320px; color: var(--text); background: radial-gradient(ellipse at 82% 0%,rgba(120,140,138,.12),transparent 34%),var(--page); font: 16px/1.55 "Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif; -webkit-font-smoothing: antialiased; }
+button,select,a { font: inherit; } button { color: inherit; cursor: pointer; } a { color: inherit; text-decoration: none; }
+button:focus-visible,a:focus-visible,select:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.container { width: min(var(--width),calc(100% - 72px)); margin-inline: auto; }
+.skip-link { position: fixed; z-index: 20; top: 8px; left: 8px; padding: 10px 15px; border-radius: 10px; background: var(--accent); color: #141810; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+.topbar { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid #22292c; background: rgba(11,13,16,.88); backdrop-filter: blur(18px); }
+.topbar-inner { display: flex; min-height: 74px; align-items: center; gap: 22px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.55rem; font-weight: 720; letter-spacing: -.065em; }
+.brand-logo { display: grid; width: 37px; height: 37px; place-items: center; border: 1px solid rgba(215,245,138,.42); border-radius: 12px; background: linear-gradient(145deg,#e6ffa4,#a9cb62); color: #11150d; font-weight: 800; box-shadow: 0 5px 22px rgba(187,224,115,.12); }
+.top-nav { display: flex; gap: 26px; margin-left: auto; }
+.top-nav a { color: var(--muted); font-size: .9rem; font-weight: 600; }
+.top-nav a:hover { color: var(--accent); }
+.language-picker { position: relative; }
+.language-picker label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.language-picker select { appearance: none; border: 1px solid var(--line); border-radius: 11px; padding: 8px 27px 8px 11px; background: #14191d; color: var(--text); font-size: .86rem; font-weight: 600; cursor: pointer; }
+.language-picker::after { position: absolute; top: 7px; right: 10px; color: var(--muted); content: "⌄"; pointer-events: none; }
+.language-picker option { background: #14191d; color: var(--text); }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr); min-height: 450px; align-items: center; margin-top: 25px; overflow: hidden; border: 1px solid #30393d; border-radius: 30px; background: radial-gradient(ellipse at 77% 50%,rgba(190,205,201,.13),transparent 36%),linear-gradient(112deg,#11161a,#151b1f 57%,#1c2326); box-shadow: 0 24px 70px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.04); }
+.hero-copy { position: relative; z-index: 2; padding: 46px 0 46px clamp(28px,5vw,62px); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0; color: var(--accent); font-size: .7rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(215,245,138,.12),0 0 17px rgba(215,245,138,.5); content: ""; }
+.hero h1 { max-width: 580px; margin: 18px 0 15px; font-size: clamp(3rem,5.7vw,5.2rem); font-weight: 660; line-height: .96; letter-spacing: -.075em; }
+.hero h1 strong { display: block; color: var(--accent); font-weight: inherit; }
+.hero-copy > p:not(.eyebrow) { max-width: 445px; margin: 0; color: #b7c0bf; font-size: clamp(1rem,1.35vw,1.12rem); line-height: 1.7; }
+.primary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 22px; border: 1px solid var(--accent); border-radius: 11px; padding: 11px 16px; background: var(--accent); color: #141810; font-size: .91rem; font-weight: 720; box-shadow: 0 8px 24px rgba(184,220,106,.13); transition: transform .2s ease,background .2s ease; }
+.primary:hover { transform: translateY(-2px); background: #e5ffa5; }
+.hero-art { position: relative; display: grid; min-width: 0; min-height: 420px; place-items: center; overflow: hidden; }
+.hero-art::before { position: absolute; width: 82%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle,rgba(188,203,198,.17),rgba(122,142,139,.07) 39%,transparent 71%); filter: blur(10px); content: ""; }
+.hero-art::after { position: absolute; width: 70%; aspect-ratio: 1; border: 1px solid rgba(222,231,227,.09); border-radius: 50%; box-shadow: 0 0 0 28px rgba(222,231,227,.018),0 0 0 58px rgba(222,231,227,.012); content: ""; }
+.hero-art img { position: relative; z-index: 1; display: block; width: 108%; height: 108%; object-fit: contain; filter: drop-shadow(0 24px 34px rgba(0,0,0,.38)); }
+.collections,.catalog { margin-top: 47px; } .catalog { margin-bottom: 68px; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 17px; }
+.kicker { margin: 0 0 5px; color: var(--accent); font-size: .7rem; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+h2 { margin: 0; font-size: clamp(1.9rem,3.2vw,2.5rem); font-weight: 660; line-height: 1.12; letter-spacing: -.06em; }
+.section-note { margin: 0 0 3px; color: var(--muted); font-size: .92rem; }
+.categories { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; }
+.category { display: flex; min-height: 142px; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: linear-gradient(145deg,#171c20,#12171a); text-align: left; transition: transform .2s ease,border-color .2s ease,background .2s ease; }
+.category:hover { transform: translateY(-3px); border-color: #59645f; background: #1a2023; }
+.category[aria-pressed="true"] { border-color: rgba(215,245,138,.55); background: linear-gradient(145deg,#20271e,#151b17); box-shadow: inset 0 0 0 1px rgba(215,245,138,.07); }
+.category-icon { display: grid; width: 38px; height: 38px; place-items: center; margin-bottom: 12px; border: 1px solid #36403f; border-radius: 11px; background: #202729; color: #cbd4d1; font-size: 1.05rem; font-weight: 700; }
+.category[aria-pressed="true"] .category-icon { border-color: rgba(215,245,138,.32); background: #28311e; color: var(--accent); }
+.category-name { font-size: 1.02rem; font-weight: 690; letter-spacing: -.035em; } .category-description { margin-top: 3px; color: var(--muted); font-size: .8rem; }
+.catalog-heading { align-items: center; }
+.count,.badge { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; background: #14191d; color: var(--muted); font-size: .78rem; font-weight: 650; white-space: nowrap; }
+.badge { border-color: #3b4438; background: #1c241b; color: #cde2a9; }
+.badge::before { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); content: ""; }
+.catalog-grid { display: grid; gap: 18px; }
+.app-card { min-width: 0; border: 1px solid var(--line); border-radius: 22px; padding: clamp(17px,2.5vw,28px); background: linear-gradient(145deg,#171c20,#12171a); box-shadow: 0 15px 42px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.025); }
+.card-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 17px; }
+.card-heading h3 { margin: 0; font-size: 1.55rem; font-weight: 660; letter-spacing: -.05em; }
+.gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.shot { min-width: 0; margin: 0; border: 1px solid #333d40; border-radius: 13px; padding: 10px; background: radial-gradient(ellipse at 50% 15%,rgba(176,191,188,.1),transparent 55%),linear-gradient(145deg,#1d2428,#101518); transition: border-color .2s ease,transform .2s ease; }
+.shot:hover { transform: translateY(-2px); border-color: #64715e; }
+.shot img { display: block; width: 100%; height: clamp(120px,19vw,230px); object-fit: contain; border-radius: 6px; filter: drop-shadow(0 8px 14px rgba(0,0,0,.3)); }
+.shot::after { display: block; padding: 8px 2px 0; color: #c0c8c5; content: attr(data-label); font-size: .82rem; font-weight: 600; }
+.app-description { margin: 16px 0 0; color: #b5bfbd; line-height: 1.65; } .download-button { margin-top: 16px; }
+.empty-state { display: grid; justify-items: center; gap: 8px; border: 1px dashed #3b4643; border-radius: 21px; padding: 38px 20px; background: linear-gradient(145deg,#171d20,#12171a); text-align: center; }
+.empty-state h3 { margin: 0; font-size: 1.3rem; } .empty-state p { margin: 0; color: var(--muted); }
+footer { border-top: 1px solid #22292c; background: rgba(17,21,24,.75); }
+.footer-inner { display: flex; min-height: 80px; align-items: center; gap: 14px; }
+.footer-inner .brand { font-size: 1.16rem; } .footer-inner .brand-logo { width: 29px; height: 29px; border-radius: 9px; font-size: .96rem; }
+.footer-inner p { margin: 0; color: var(--muted); font-size: .85rem; } .back-top { margin-left: auto; color: var(--muted); font-size: .84rem; font-weight: 600; }
+.back-top:hover { color: var(--accent); }
+@media (max-width: 900px) { .container { width: calc(100% - 44px); } .hero { min-height: 365px; } .hero-copy { padding-left: 28px; } .hero-art { min-height: 350px; } .categories { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 650px) {
+  html { scroll-padding-top: 74px; } .container { width: calc(100% - 28px); }
+  .topbar-inner { min-height: 64px; } .brand { gap: 8px; font-size: 1.34rem; } .brand-logo { width: 32px; height: 32px; border-radius: 10px; }
+  .top-nav { display: none; } .hero { grid-template-columns: 1fr; min-height: 0; margin-top: 14px; border-radius: 22px; }
+  .hero-copy { padding: 25px 22px 0; } .hero h1 { font-size: clamp(2.8rem,11vw,4rem); } .hero-art { min-height: 270px; max-height: 360px; }
+  .hero-art img { width: 105%; height: 110%; } .collections { margin-top: 31px; } .catalog { margin-top: 34px; margin-bottom: 45px; }
+  .section-note { width: 100%; font-size: .88rem; } .categories { gap: 9px; }
+  .category { min-height: 127px; border-radius: 15px; padding: 12px; } .category-icon { width: 34px; height: 34px; margin-bottom: 9px; border-radius: 10px; }
+  .category-name { font-size: .93rem; } .category-description { font-size: .73rem; }
+  .app-card { padding: 14px; border-radius: 17px; } .gallery { gap: 8px; } .shot { padding: 6px; border-radius: 10px; }
+  .shot img { height: clamp(105px,32vw,180px); } .shot::after { font-size: .72rem; }
+  .footer-inner { min-height: 72px; flex-wrap: wrap; gap: 7px 10px; padding-block: 10px; } .footer-inner p,.back-top { font-size: .74rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    </style>
 </head>
 
 <body>
-    <header class="topbar">
-        <a class="brand" href="#home">
-            <span class="brand-logo">K</span>
-            <span>Kentrova</span>
-        </a>
+  <a class="skip-link" href="#collections" data-i18n="skip">Skip to collections</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#home"><span class="brand-logo" aria-hidden="true">K</span><span>Kentrova</span></a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="#collections" data-i18n="collections">Collections</a>
+        <a href="#catalog" data-i18n="applications">Applications</a>
+      </nav>
+      <div class="language-picker">
+        <label for="language" data-i18n="language">Language</label>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="el">Ελληνικά</option>
+        </select>
+      </div>
+    </div>
+  </header>
 
-        <div class="language-picker">
-            <label for="language" data-i18n="language">Language</label>
-            <select id="language">
-                <option value="en">English</option>
-                <option value="el">Ελληνικά</option>
-            </select>
+  <main id="home" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">Creative platform</p>
+        <h1 id="hero-title"><span data-i18n="welcome">Welcome to</span><strong>Kentrova</strong></h1>
+        <p data-i18n="intro">Discover creative apps, intelligent tools and games in one thoughtfully curated space.</p>
+        <a class="primary" href="#catalog"><span data-i18n="explore">Explore tools</span><span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art">
+        <img src="kentrova-hero.webp" width="1400" height="1000" alt="Glossy silver Kentrova abstract shape">
+      </div>
+    </section>
+
+    <section class="collections" id="collections" aria-labelledby="collections-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="browse">Browse Kentrova</p>
+          <h2 id="collections-title" data-i18n="collections">Collections</h2>
         </div>
-    </header>
+        <p class="section-note" data-i18n="choose">Choose a collection to explore.</p>
+      </div>
 
-    <main id="home" class="container">
-        <section class="hero">
-            <span class="eyebrow" data-i18n="eyebrow">
-                APPLICATION PLATFORM
-            </span>
+      <nav class="categories" aria-label="Categories">
+        <button type="button" class="category" data-category="studio">
+          <span class="category-icon studio-icon" aria-hidden="true">✦</span>
+          <span class="category-name">Kentrova Studio</span>
+          <span class="category-description" data-i18n="studio">Creative editing</span>
+        </button>
+        <button type="button" class="category" data-category="ai">
+          <span class="category-icon ai-icon" aria-hidden="true">AI</span>
+          <span class="category-name">Kentrova AI</span>
+          <span class="category-description" data-i18n="ai">Intelligent applications</span>
+        </button>
+        <button type="button" class="category" data-category="arcade">
+          <span class="category-icon arcade-icon" aria-hidden="true">▶</span>
+          <span class="category-name">Kentrova Arcade</span>
+          <span class="category-description" data-i18n="arcade">Games and entertainment</span>
+        </button>
+        <button type="button" class="category" data-category="tools" aria-pressed="true">
+          <span class="category-icon tools-icon" aria-hidden="true">▦</span>
+          <span class="category-name">Kentrova Tools</span>
+          <span class="category-description" data-i18n="tools">Everyday utilities</span>
+        </button>
+      </nav>
+    </section>
 
-            <h1 data-i18n="welcome">Welcome to Kentrova</h1>
+    <section class="catalog" id="catalog" aria-live="polite">
+      <div class="section-head catalog-heading">
+        <div>
+          <p class="kicker" data-i18n="applications">Applications</p>
+          <h2 id="category-title">Kentrova Tools</h2>
+        </div>
+        <span class="count" id="app-count"></span>
+      </div>
+      <div id="category-content" class="catalog-grid"></div>
+    </section>
+  </main>
 
-            <p data-i18n="intro">
-                Discover creative tools, AI applications, games
-                and useful utilities for your everyday projects.
-            </p>
-        </section>
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-logo" aria-hidden="true">K</span><span>Kentrova</span></a>
+      <p data-i18n="tagline">Create. Play. Explore.</p>
+      <a class="back-top" href="#home" data-i18n="back">Back to top ↑</a>
+    </div>
+  </footer>
 
-        <nav class="categories" aria-label="Categories">
-            <button type="button" class="category" data-category="studio">
-                <span class="category-icon studio-icon">✦</span>
-                <span>Kentrova Studio</span>
-            </button>
+  <script>
+    const translations = {
+      en: {
+        language: "Language",
+        skip: "Skip to collections",
+        browse: "Browse Kentrova",
+        choose: "Choose a collection to explore.",
+        collections: "Collections",
+        applications: "Applications",
+        explore: "Explore tools",
+        studio: "Creative editing",
+        ai: "Intelligent applications",
+        arcade: "Games and entertainment",
+        tools: "Everyday utilities",
+        one: "1 application",
+        many: "applications",
+        download: "Download for Windows",
+        mainWindow: "Main window",
+        fullscreenShot: "Full screen",
+        passwordShot: "Deactivation password",
+        trayShot: "System tray",
+        eyebrow: "CREATIVE PLATFORM",
+        welcome: "Welcome to",
+        intro: "Discover creative apps, intelligent tools and games in one thoughtfully curated space.",
+        tagline: "Create. Play. Explore.",
+        back: "Back to top ↑",
+        comingSoon: "Coming soon",
+        empty: "This category is being prepared.",
+        preview: "Preview",
+        windows: "Windows",
+        wordBlocker: "Block distracting words and websites with a simple Windows desktop app."
+      },
+      el: {
+        language: "Γλώσσα",
+        skip: "Μετάβαση στις συλλογές",
+        browse: "Ανακαλύψτε την Kentrova",
+        choose: "Επιλέξτε μια συλλογή για να τη δείτε.",
+        collections: "Συλλογές",
+        applications: "Εφαρμογές",
+        explore: "Εξερεύνηση εργαλείων",
+        studio: "Δημιουργική επεξεργασία",
+        ai: "Έξυπνες εφαρμογές",
+        arcade: "Παιχνίδια και ψυχαγωγία",
+        tools: "Καθημερινά εργαλεία",
+        one: "1 εφαρμογή",
+        many: "εφαρμογές",
+        download: "Λήψη για Windows",
+        mainWindow: "Κύριο παράθυρο",
+        fullscreenShot: "Πλήρης οθόνη",
+        passwordShot: "Κωδικός απενεργοποίησης",
+        trayShot: "Περιοχή ειδοποιήσεων",
+        eyebrow: "ΔΗΜΙΟΥΡΓΙΚΗ ΠΛΑΤΦΟΡΜΑ",
+        welcome: "Καλώς ήρθατε στην",
+        intro: "Ανακαλύψτε δημιουργικές εφαρμογές, έξυπνα εργαλεία και παιχνίδια σε έναν προσεγμένο χώρο.",
+        tagline: "Δημιούργησε. Παίξε. Εξερεύνησε.",
+        back: "Επιστροφή στην κορυφή ↑",
+        comingSoon: "Σύντομα",
+        empty: "Αυτή η κατηγορία ετοιμάζεται.",
+        preview: "Προεπισκόπηση",
+        windows: "Windows",
+        wordBlocker: "Αποκλείστε λέξεις και ιστοσελίδες που αποσπούν την προσοχή, με μια απλή εφαρμογή Windows."
+      }
+    };
 
-            <button type="button" class="category" data-category="ai">
-                <span class="category-icon ai-icon">AI</span>
-                <span>Kentrova AI</span>
-            </button>
-
-            <button type="button" class="category" data-category="arcade">
-                <span class="category-icon arcade-icon">▶</span>
-                <span>Kentrova Arcade</span>
-            </button>
-
-            <button type="button" class="category" data-category="tools">
-                <span class="category-icon tools-icon">▦</span>
-                <span>Kentrova Tools</span>
-            </button>
-        </nav>
-
-        <section class="catalog" aria-live="polite">
-            <h2 id="category-title">Kentrova Tools</h2>
-            <div id="category-content" class="catalog-grid"></div>
-        </section>
-    </main>
-
-    <footer>
-        <span>Kentrova</span>
-        <span data-i18n="tagline">Create. Play. Explore.</span>
-    </footer>
-
-    <script>
-        const translations = {
-            en: {
-                language: "Language",
-                eyebrow: "APPLICATION PLATFORM",
-                welcome: "Welcome to Kentrova",
-                intro: "Discover creative tools, AI applications, games and useful utilities for your everyday projects.",
-                tagline: "Create. Play. Explore.",
-                comingSoon: "Coming soon",
-                empty: "This category is being prepared.",
-                more: "More",
-                preview: "Preview",
-                windows: "Windows",
-                wordBlocker: "A Windows utility for managing a list of words to block."
-            },
-
-            el: {
-                language: "Γλώσσα",
-                eyebrow: "ΠΛΑΤΦΟΡΜΑ ΕΦΑΡΜΟΓΩΝ",
-                welcome: "Καλωσήρθατε στην Kentrova",
-                intro: "Ανακαλύψτε δημιουργικά εργαλεία, εφαρμογές AI, παιχνίδια και χρήσιμα βοηθήματα για τα έργα σας.",
-                tagline: "Δημιούργησε. Παίξε. Ανακάλυψε.",
-                comingSoon: "Σύντομα",
-                empty: "Αυτή η κατηγορία ετοιμάζεται.",
-                more: "Περισσότερα",
-                preview: "Προεπισκόπηση",
-                windows: "Windows",
-                wordBlocker: "Εργαλείο Windows για τη διαχείριση λίστας λέξεων προς αποκλεισμό."
-            }
-        };
-
-        // Add new application cards to the appropriate category.
-        const applications = {
-            studio: [],
-            ai: [],
-            arcade: [],
-
-            tools: [
-                {
-                    name: "WordBlocker",
-                    platform: "windows",
-                    description: "wordBlocker",
-                    images: [
-                        "images/wordblocker-window.png",
-                        "images/wordblocker-fullscreen.png",
-                        "images/wordblocker-password.png",
-                        "images/wordblocker-tray.png"
-                    ]
-                }
-            ]
-        };
-
-        const categoryNames = {
-            studio: "Kentrova Studio",
-            ai: "Kentrova AI",
-            arcade: "Kentrova Arcade",
-            tools: "Kentrova Tools"
-        };
-
-        const languageSelect = document.getElementById("language");
-        const categoryTitle = document.getElementById("category-title");
-        const categoryContent = document.getElementById("category-content");
-        const categoryButtons = document.querySelectorAll("[data-category]");
-
-        let language = "en";
-        let activeCategory = "tools";
-
-        function createScreenshot(src, number, appName) {
-            const t = translations[language];
-
-            const figure = document.createElement("figure");
-            figure.className = "shot";
-            figure.dataset.label = `${t.preview} ${number}`;
-
-            const image = document.createElement("img");
-            image.alt = `${appName} — ${t.preview} ${number}`;
-            image.loading = "lazy";
-
-            image.addEventListener("error", () => {
-                image.remove();
-                figure.classList.add("missing");
-            }, { once: true });
-
-            image.src = src;
-            figure.append(image);
-
-            return figure;
+    const applications = {
+      studio: [],
+      ai: [],
+      arcade: [],
+      tools: [
+        {
+          name: "WordBlocker",
+          platform: "windows",
+          download: "wordblocker.exe",
+          description: "wordBlocker",
+          images: [
+            "images/wordblocker-window.png",
+            "images/wordblocker-fullscreen.png",
+            "images/wordblocker-password.png",
+            "images/wordblocker-tray.png"
+          ]
         }
+      ]
+    };
 
-        function createAppCard(app) {
-            const t = translations[language];
-            const card = document.createElement("article");
-            card.className = "app-card";
+    const categoryNames = {
+      studio: "Kentrova Studio",
+      ai: "Kentrova AI",
+      arcade: "Kentrova Arcade",
+      tools: "Kentrova Tools"
+    };
 
-            const heading = document.createElement("div");
-            heading.className = "card-heading";
+    const languageSelect = document.getElementById("language");
+    const categoryTitle = document.getElementById("category-title");
+    const categoryContent = document.getElementById("category-content");
+    const categoryButtons = document.querySelectorAll("[data-category]");
 
-            const title = document.createElement("h3");
-            title.textContent = app.name;
+    let language = "en";
+    let activeCategory = "tools";
 
-            const badge = document.createElement("span");
-            badge.className = "badge";
-            badge.textContent = t[app.platform] || app.platform;
+    function createScreenshot(src, number, appName) {
+      const t = translations[language];
 
-            heading.append(title, badge);
-            card.append(heading);
+      const figure = document.createElement("figure");
+      figure.className = "shot";
+      const labelKeys = ["mainWindow", "fullscreenShot", "passwordShot", "trayShot"];
+      figure.dataset.label = t[labelKeys[number - 1]] || (t.preview + " " + number);
 
-            const gallery = document.createElement("div");
-            gallery.className = "gallery";
+      const image = document.createElement("img");
+      image.alt = appName + " — " + figure.dataset.label;
+      image.loading = "lazy";
 
-            app.images.slice(0, 2).forEach((src, index) => {
-                gallery.append(
-                    createScreenshot(src, index + 1, app.name)
-                );
-            });
+      image.addEventListener("error", () => {
+        image.remove();
+        figure.classList.add("missing");
+      }, { once: true });
 
-            card.append(gallery);
+      image.src = src;
+      figure.append(image);
 
-            if (app.images.length > 2) {
-                const details = document.createElement("details");
-                details.className = "more-images";
+      return figure;
+    }
 
-                const summary = document.createElement("summary");
-                summary.textContent = t.more;
+    function createAppCard(app) {
+      const t = translations[language];
+      const card = document.createElement("article");
+      card.className = "app-card";
 
-                const extraGallery = document.createElement("div");
-                extraGallery.className = "gallery";
+      const heading = document.createElement("div");
+      heading.className = "card-heading";
 
-                app.images.slice(2).forEach((src, index) => {
-                    extraGallery.append(
-                        createScreenshot(src, index + 3, app.name)
-                    );
-                });
+      const title = document.createElement("h3");
+      title.textContent = app.name;
 
-                details.append(summary, extraGallery);
-                card.append(details);
-            }
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = t[app.platform] || app.platform;
 
-            const description = document.createElement("p");
-            description.className = "app-description";
-            description.textContent = t[app.description] || "";
-            card.append(description);
+      heading.append(title, badge);
+      card.append(heading);
 
-            return card;
-        }
+      const gallery = document.createElement("div");
+      gallery.className = "gallery";
 
-        function renderCategory() {
-            const t = translations[language];
-            const apps = applications[activeCategory];
+      app.images.forEach((src, index) => {
+        gallery.append(createScreenshot(src, index + 1, app.name));
+      });
 
-            categoryTitle.textContent = categoryNames[activeCategory];
-            categoryContent.replaceChildren();
+      card.append(gallery);
 
-            categoryButtons.forEach(button => {
-                button.setAttribute(
-                    "aria-pressed",
-                    String(button.dataset.category === activeCategory)
-                );
-            });
+      const description = document.createElement("p");
+      description.className = "app-description";
+      description.textContent = t[app.description] || "";
+      card.append(description);
 
-            if (apps.length === 0) {
-                const empty = document.createElement("div");
-                empty.className = "empty-state";
+      if (app.download) {
+        const download = document.createElement("a");
+        download.className = "primary download-button";
+        download.href = app.download;
+        download.download = "";
+        download.textContent = t.download;
+        card.append(download);
+      }
 
-                const title = document.createElement("h3");
-                title.textContent = t.comingSoon;
+      return card;
+    }
 
-                const text = document.createElement("p");
-                text.textContent = t.empty;
+    function renderCategory() {
+      const t = translations[language];
+      const apps = applications[activeCategory];
 
-                empty.append(title, text);
-                categoryContent.append(empty);
-                return;
-            }
+      categoryTitle.textContent = categoryNames[activeCategory];
+      categoryContent.replaceChildren();
+      document.getElementById("app-count").textContent =
+        apps.length === 1 ? t.one :
+        apps.length ? apps.length + " " + t.many :
+        t.comingSoon;
 
-            apps.forEach(app => {
-                categoryContent.append(createAppCard(app));
-            });
-        }
+      categoryButtons.forEach(button => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.category === activeCategory)
+        );
+      });
 
-        function changeLanguage(value) {
-            language = translations[value] ? value : "en";
-            document.documentElement.lang = language;
-            languageSelect.value = language;
+      if (apps.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
 
-            document.querySelectorAll("[data-i18n]").forEach(element => {
-                const key = element.dataset.i18n;
-                element.textContent = translations[language][key];
-            });
+        const title = document.createElement("h3");
+        title.textContent = t.comingSoon;
 
-            renderCategory();
-        }
+        const text = document.createElement("p");
+        text.textContent = t.empty;
 
-        categoryButtons.forEach(button => {
-            button.addEventListener("click", () => {
-                activeCategory = button.dataset.category;
-                renderCategory();
-            });
-        });
+        empty.append(title, text);
+        categoryContent.append(empty);
+        return;
+      }
 
-        languageSelect.addEventListener("change", event => {
-            changeLanguage(event.target.value);
-        });
+      apps.forEach(app => {
+        categoryContent.append(createAppCard(app));
+      });
+    }
 
-        changeLanguage("en");
-    </script>
+    function changeLanguage(value) {
+      language = translations[value] ? value : "en";
+      document.documentElement.lang = language;
+      languageSelect.value = language;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        element.textContent = translations[language][key];
+      });
+
+      renderCategory();
+    }
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        renderCategory();
+      });
+    });
+
+    languageSelect.addEventListener("change", event => {
+      changeLanguage(event.target.value);
+    });
+
+    changeLanguage("en");
+  </script>
 </body>
 </html>
