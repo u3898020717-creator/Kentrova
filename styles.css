@@ -18,7 +18,8 @@
     --radius: 22px;
     --width: 1180px;
 
-    --shadow: 0 12px 35px rgba(34, 43, 82, .06);
+    --shadow:
+        0 12px 35px rgba(34, 43, 82, .06);
 }
 
 
@@ -44,7 +45,14 @@ body {
     background: var(--page);
     color: var(--ink);
 
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
     font-size: 16px;
     line-height: 1.55;
 
@@ -221,7 +229,9 @@ select:focus-visible {
 
     display: grid;
 
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    grid-template-columns:
+        minmax(0, 1.12fr)
+        minmax(0, .88fr);
 
     align-items: center;
 
@@ -235,8 +245,17 @@ select:focus-visible {
     border-radius: 28px;
 
     background:
-        radial-gradient(ellipse at 82% 28%, rgba(255, 255, 255, .8), transparent 42%),
-        linear-gradient(115deg, #f1f3ff 5%, #e8edff 57%, #d7e1ff 100%);
+        radial-gradient(
+            ellipse at 82% 28%,
+            rgba(255, 255, 255, .8),
+            transparent 42%
+        ),
+        linear-gradient(
+            115deg,
+            #f1f3ff 5%,
+            #e8edff 57%,
+            #d7e1ff 100%
+        );
 
     box-shadow: var(--shadow);
 }
@@ -276,7 +295,8 @@ select:focus-visible {
 
     background: var(--blue);
 
-    box-shadow: 0 0 0 4px rgba(56, 76, 227, .11);
+    box-shadow:
+        0 0 0 4px rgba(56, 76, 227, .11);
 }
 
 .hero h1 {
@@ -329,9 +349,12 @@ select:focus-visible {
     font-size: .94rem;
     font-weight: 650;
 
-    box-shadow: 0 6px 16px rgba(56, 76, 227, .22);
+    box-shadow:
+        0 6px 16px rgba(56, 76, 227, .22);
 
-    transition: background .18s ease, transform .18s ease;
+    transition:
+        background .18s ease,
+        transform .18s ease;
 }
 
 .primary-button:hover {
@@ -353,15 +376,12 @@ select:focus-visible {
     padding: 8px 12px 8px 0;
 }
 
-.hero-art img {
+.hero-art svg {
     display: block;
 
     width: 100%;
-    max-width: 440px;
+    max-width: 520px;
     height: auto;
-
-    /* removes the white background of the image on the blue hero */
-    mix-blend-mode: multiply;
 }
 
 
@@ -419,7 +439,8 @@ h2 {
 .collection-grid {
     display: grid;
 
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
 
     gap: 14px;
 }
@@ -445,9 +466,13 @@ h2 {
 
     text-align: left;
 
-    box-shadow: 0 3px 10px rgba(34, 43, 82, .025);
+    box-shadow:
+        0 3px 10px rgba(34, 43, 82, .025);
 
-    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
 }
 
 .collection-card.studio {
@@ -472,14 +497,20 @@ h2 {
 
 .collection-card:hover {
     transform: translateY(-3px);
+
     border-color: var(--tone);
+
     box-shadow: var(--shadow);
 }
 
 .collection-card[aria-pressed="true"] {
     border-color: #9daafd;
+
     background: #f8f9ff;
-    box-shadow: 0 0 0 1px #b8c2ff, var(--shadow);
+
+    box-shadow:
+        0 0 0 1px #b8c2ff,
+        var(--shadow);
 }
 
 .collection-card-top {
@@ -517,7 +548,9 @@ h2 {
 
     color: #888fa3;
 
-    transition: transform .2s ease, color .2s ease;
+    transition:
+        transform .2s ease,
+        color .2s ease;
 }
 
 .collection-card:hover .collection-card-top > .icon {
@@ -631,17 +664,10 @@ h2 {
 .screenshots {
     display: grid;
 
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
 
     gap: 14px;
-}
-
-.screenshots[hidden] {
-    display: none;
-}
-
-.screenshots.extra {
-    margin-top: 14px;
 }
 
 .shot-button {
@@ -674,14 +700,30 @@ h2 {
     border-radius: 15px;
 
     background:
-        radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, .72), transparent 57%),
-        linear-gradient(135deg, #c8d8ff, #a5b8f1);
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(255, 255, 255, .72),
+            transparent 57%
+        ),
+        linear-gradient(
+            135deg,
+            #c8d8ff,
+            #a5b8f1
+        );
 }
 
-.shot-button:nth-child(even) .shot-stage {
+.shot-button:nth-child(2) .shot-stage {
     background:
-        radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, .65), transparent 57%),
-        linear-gradient(135deg, #e0dcff, #b8b2f3);
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(255, 255, 255, .65),
+            transparent 57%
+        ),
+        linear-gradient(
+            135deg,
+            #e0dcff,
+            #b8b2f3
+        );
 }
 
 .shot-stage::before,
@@ -708,18 +750,35 @@ h2 {
     opacity: .7;
 }
 
-.shot-stage img {
+.crop-frame {
     position: relative;
-    z-index: 1;
 
     display: block;
 
-    width: auto;
-    height: auto;
-    max-width: 82%;
-    max-height: 84%;
+    aspect-ratio: var(--ratio);
 
-    object-fit: contain;
+    overflow: hidden;
+}
+
+.crop-frame img {
+    position: absolute;
+
+    display: block;
+
+    height: auto;
+    max-width: none;
+}
+
+.shot-stage .crop-frame {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    z-index: 1;
+
+    height: 84%;
+    max-width: 78%;
 
     border-radius: 7px;
 
@@ -727,15 +786,15 @@ h2 {
         0 12px 26px rgba(25, 30, 65, .25),
         0 2px 6px rgba(25, 30, 65, .12);
 
+    transform: translate(-50%, -50%);
+
     transition: transform .22s ease;
 }
 
-.shot-button:hover .shot-stage img {
-    transform: scale(1.025);
-}
-
-.shot-stage.missing::before {
-    border-style: dashed;
+.shot-button:hover .crop-frame {
+    transform:
+        translate(-50%, -50%)
+        scale(1.025);
 }
 
 .shot-caption {
@@ -792,11 +851,6 @@ h2 {
     font-size: .87rem;
 }
 
-.more-button .icon {
-    width: 15px;
-    height: 15px;
-}
-
 .more-button:hover,
 .gallery-button:hover:not(:disabled),
 .round-button:hover {
@@ -828,7 +882,12 @@ h2 {
 
     padding: 36px 20px;
 
-    background: linear-gradient(145deg, #fff, #f3f5ff);
+    background:
+        linear-gradient(
+            145deg,
+            #fff,
+            #f3f5ff
+        );
 
     text-align: center;
 }
@@ -857,7 +916,7 @@ h2 {
 
 
 /* =========================
-   IMAGE GALLERY (DIALOG)
+   IMAGE GALLERY
 ========================= */
 
 body.dialog-open {
@@ -877,7 +936,8 @@ body.dialog-open {
     background: white;
     color: var(--ink);
 
-    box-shadow: 0 25px 80px rgba(20, 28, 62, .25);
+    box-shadow:
+        0 25px 80px rgba(20, 28, 62, .25);
 }
 
 .gallery-dialog::backdrop {
@@ -942,16 +1002,8 @@ body.dialog-open {
     background: #eef0f7;
 }
 
-.gallery-visual img {
-    display: block;
-
-    max-width: 100%;
-    max-height: 62vh;
-
-    width: auto;
-    height: auto;
-
-    object-fit: contain;
+.gallery-visual .crop-frame {
+    width: min(100%, calc(62vh * var(--ratio)));
 }
 
 .gallery-controls {
@@ -1041,7 +1093,8 @@ body.dialog-open {
     }
 
     .collection-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
     }
 
 }
